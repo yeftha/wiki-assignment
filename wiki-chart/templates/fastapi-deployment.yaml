@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.fastapi.name }}
+spec:
+  replicas: {{ .Values.fastapi.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.fastapi.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.fastapi.name }}
+      annotations:
+        {{- toYaml .Values.fastapi.annotations | nindent 8 }}
+    spec:
+      securityContext:
+        {{- toYaml .Values.global.securityContext | nindent 8 }}
+      containers:
+        - name: fastapi
+          image: {{ .Values.fastapi.image_name }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: {{ .Values.fastapi.env.DATABASE_URL }}
+          securityContext:
+            {{- toYaml .Values.fastapi.securityContext | nindent 12 }}
+          livenessProbe:
+            {{- toYaml .Values.fastapi.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.fastapi.readinessProbe | nindent 12 }}
+          resources:
+            {{- toYaml .Values.fastapi.resources | nindent 12 }}

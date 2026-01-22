@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.fastapi.name }}
+spec:
+  type: {{ .Values.fastapi.service.type }}
+  selector:
+    app: {{ .Values.fastapi.name }}
+  ports:
+    - port: {{ .Values.fastapi.service.port }}
+      targetPort: 8000
